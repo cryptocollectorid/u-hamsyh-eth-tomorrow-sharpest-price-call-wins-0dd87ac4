@@ -40,6 +40,12 @@ def validate(call: str) -> None:
         )
     if "$1,407" not in call:
         raise ValueError("call must name the exact invalidation price")
+    direction_words = ("breaks above", "breaks below", "rallies", "falls")
+    if not any(word in call for word in direction_words):
+        raise ValueError("call must commit to a direction")
+    catalyst_words = ("Fed", "rate cut", "dovish")
+    if not any(word in call for word in catalyst_words):
+        raise ValueError("call must name one catalyst")
 
 
 def main() -> None:
